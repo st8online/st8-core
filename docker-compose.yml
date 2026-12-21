@@ -1,0 +1,107 @@
+services:
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Укажите POSTGRES_DB в .env}
+      POSTGRES_USER: ${POSTGRES_USER:?Укажите POSTGRES_USER в .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Укажите POSTGRES_PASSWORD в .env}
+      PGPORT: ${POSTGRES_PORT_LIN:-5432}
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -p "$$PGPORT" -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - molniya_net
+
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASS:?Укажите REDIS_PASS в .env}
+    command:
+      - redis-server
+      - --port
+      - "${REDIS_PORT_LIN:-6379}"
+      - --requirepass
+      - "${REDIS_PASS:?Укажите REDIS_PASS в .env}"
+      - --appendonly
+      - "yes"
+    volumes:
+      - ./data/redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-e", "-p", "${REDIS_PORT_LIN:-6379}", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - molniya_net
+
+  mongo_db:
+    image: mongo:8.0
+    restart: unless-stopped
+    command: ["mongod", "--bind_ip_all", "--port", "${MONGO_PORT_LIN:-27017}"]
+    volumes:
+      - ./data/mongo_db:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--port", "${MONGO_PORT_LIN:-27017}", "--eval", "quit(db.adminCommand({ping: 1}).ok === 1 ? 0 : 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks:
+      - molniya_net
+
+  state_ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: state_ui
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mongo_db:
+        condition: service_healthy
+    volumes:
+      - ./state_ui:/state_ui
+    ports:
+      - "127.0.0.1:5009:5009"
+      - "127.0.0.1:5010:5010"
+    restart: unless-stopped
+    environment:
+      PANEL_WEBSOCKET_ORIGIN: ${PANEL_WEBSOCKET_ORIGIN:-tables.a9341.ru}
+      PANEL_OAUTH_EXPIRY:
+      PANEL_COOKIE_SECRET:
+
+      APP_SETUP_TOKEN:
+
+      POSTGRES_IP_LIN: ${POSTGRES_IP_LIN:-postgres}
+      POSTGRES_PORT_LIN: ${POSTGRES_PORT_LIN:-5432}
+      POSTGRES_DB:
+      POSTGRES_USER:
+      POSTGRES_PASSWORD:
+
+      REDIS_IP_LIN: ${REDIS_IP_LIN:-redis}
+      REDIS_PORT_LIN: ${REDIS_PORT_LIN:-6379}
+      REDIS_PASS:
+      REDIS_CASH_TTL_FILTR:
+
+      MONGO_IP_LIN: ${MONGO_IP_LIN:-mongo_db}
+      MONGO_PORT_LIN: ${MONGO_PORT_LIN:-27017}
+
+      API_HOST: ${API_HOST:-0.0.0.0}
+      API_PORT:
+
+      LOG_LEVEL:
+      LOOKUP_LIMIT:
+      SYNC_PERIOD_MS:
+    networks:
+      - molniya_net
+
+networks:
+  molniya_net:
+    external: true

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ TITLE_APP }} — выход</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #fafafa; font-family: "Segoe UI", Arial, sans-serif; color: #000000; }
+    .card { width: min(360px, calc(100vw - 32px)); padding: 32px; background: #fff; border: 1px solid #ddd; text-align: center; }
+    .logo { display: block; width: 140px; height: 140px; object-fit: contain; margin: 0 auto 20px; }
+    h1 { margin: 0 0 24px; font-size: 20px; font-weight: 600; }
+    a { display: block; width: 100%; padding: 11px; border-radius: 3px; background: #107bba; color: white; font-weight: 600; text-decoration: none; }
+    a:hover { background: #0072b5; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="logo" src="{{ logo_data_uri }}" alt="Логотип {{ TITLE_APP }}">
+    <h1>Вы вышли из приложения</h1>
+    <a href="{{ LOGIN_ENDPOINT }}">Войти снова</a>
+  </main>
+</body>
+</html>

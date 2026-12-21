@@ -1,0 +1,9 @@
+**
+!state_ui/
+!state_ui/**
+**/__pycache__/
+**/*.pyc
+**/*.log
+**/.env
+**/.env.*
+**/.git/

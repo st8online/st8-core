@@ -1,0 +1,14 @@
+{% extends "login.html" %}
+{% block title %}{{ TITLE_APP }} — первый запуск{% endblock %}
+{% block fields %}
+    <h1>Задайте пароль администратора</h1>
+    <p>Логин <strong>admin</strong></p>
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    {{ xsrf_input | safe }}
+    {% if setup_token_required %}
+    <label>Ключ настройки<input name="setup_token" type="password" autocomplete="off" required></label>
+    {% endif %}
+    <label>Новый пароль<input name="password" type="password" autocomplete="new-password" required></label>
+    <label>Повторите пароль<input name="confirmation" type="password" autocomplete="new-password" required></label>
+    <button type="submit">Сохранить пароль</button>
+{% endblock %}

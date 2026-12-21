@@ -1,0 +1,900 @@
+{
+  "folders": [
+    {
+      "id": "6b1ce8aa73a454a7b21aa35f",
+      "label": "Учебный пример",
+      "icon": "folder",
+      "parent_id": null,
+      "sort_order": 10
+    }
+  ],
+  "pages": [
+    {
+      "id": "6b1ce8c673a454a7b21aa361",
+      "label": "Учебные заявки",
+      "name": "docs_demo_requests",
+      "icon": "description",
+      "sort_order": 10,
+      "page_source": "table_edit_form_template",
+      "python_file": "table_edit_form_template.py",
+      "collection_name": "docs_demo_requests",
+      "report_code": "",
+      "folder_ids": [
+        "6b1ce8aa73a454a7b21aa35f"
+      ]
+    },
+    {
+      "id": "6b1ce8cc73a454a7b21aa36d",
+      "label": "Учебные заявки — ячейки",
+      "name": "docs_demo_requests_grid",
+      "icon": "description",
+      "sort_order": 20,
+      "page_source": "table_edit_template",
+      "python_file": "table_edit_template.py",
+      "collection_name": "docs_demo_requests_grid",
+      "report_code": "",
+      "folder_ids": [
+        "6b1ce8aa73a454a7b21aa35f"
+      ]
+    },
+    {
+      "id": "6b1d35a92f21d8899267fc9a",
+      "label": "Учебные формулы",
+      "name": "docs_demo_formulas",
+      "icon": "description",
+      "sort_order": 30,
+      "page_source": "table_edit_template",
+      "python_file": "table_edit_template.py",
+      "collection_name": "docs_demo_formulas",
+      "report_code": "",
+      "folder_ids": [
+        "6b1ce8aa73a454a7b21aa35f"
+      ]
+    },
+    {
+      "id": "6b1d40282f21d8899267fcb2",
+      "label": "Учебный отчёт PostgreSQL",
+      "name": "docs_demo_report",
+      "icon": "description",
+      "sort_order": 40,
+      "page_source": "report_template",
+      "python_file": "report_template.py",
+      "collection_name": "docs_demo_report",
+      "report_code": "postgres_test",
+      "folder_ids": [
+        "6b1ce8aa73a454a7b21aa35f"
+      ]
+    },
+    {
+      "id": "6b1d4d889f43f0c0d79b1fc1",
+      "label": "Учебный график",
+      "name": "docs_demo_chart",
+      "icon": "description",
+      "sort_order": 50,
+      "page_source": "charts",
+      "python_file": "modules_raw/charts/charts_page.py",
+      "collection_name": "",
+      "report_code": "",
+      "folder_ids": [
+        "6b1ce8aa73a454a7b21aa35f"
+      ]
+    }
+  ],
+  "table_settings": {
+    "docs_demo_requests:docs_demo_requests": {
+      "load_mode": "filtered",
+      "page_size": 50,
+      "updated_at": "2026-12-19T11:30:25.192802",
+      "collection": "docs_demo_requests",
+      "columns": [
+        {
+          "field": "code",
+          "title": "Код",
+          "type": "строка",
+          "width": 180,
+          "visible": true,
+          "editable": true,
+          "filter": true,
+          "sort": "asc",
+          "header_align": "left",
+          "text_align": "left"
+        },
+        {
+          "field": "amount",
+          "title": "Сумма",
+          "type": "число",
+          "width": 120,
+          "visible": true,
+          "editable": true,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "right",
+          "text_align": "right"
+        },
+        {
+          "field": "comment",
+          "title": "Комментарий",
+          "type": "строка",
+          "width": 300,
+          "visible": true,
+          "editable": true,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "left",
+          "text_align": "left"
+        },
+        {
+          "field": "_id",
+          "title": "_id",
+          "type": "строка",
+          "width": 180,
+          "visible": false,
+          "editable": false,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "left",
+          "text_align": "left"
+        },
+        {
+          "field": "create_at_ui",
+          "title": "create_at_ui",
+          "type": "дата",
+          "width": 170,
+          "visible": false,
+          "editable": false,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "left",
+          "text_align": "left",
+          "type_format": "%d-%m-%Y",
+          "calendar_views": [
+            "year",
+            "month",
+            "day"
+          ]
+        },
+        {
+          "field": "update_at_ui",
+          "title": "update_at_ui",
+          "type": "дата",
+          "width": 170,
+          "visible": false,
+          "editable": false,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "left",
+          "text_align": "left",
+          "type_format": "%d-%m-%Y",
+          "calendar_views": [
+            "year",
+            "month",
+            "day"
+          ]
+        },
+        {
+          "field": "modified_by_ui",
+          "title": "modified_by_ui",
+          "type": "строка",
+          "width": 180,
+          "visible": false,
+          "editable": false,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "left",
+          "text_align": "left"
+        }
+      ],
+      "filters": [
+        {
+          "field": "code",
+          "type": "text",
+          "title": "Код",
+          "exact": false
+        }
+      ],
+      "row_formatting": [
+        {
+          "condition": {
+            "code": "DOC-001"
+          },
+          "color": "#3D3200",
+          "background": "#FFF3CD",
+          "bold": true
+        }
+      ]
+    },
+    "docs_demo_requests_grid:docs_demo_requests_grid": {
+      "updated_at": "2026-12-12T09:29:10.820054",
+      "collection": "docs_demo_requests_grid",
+      "columns": [
+        {
+          "field": "code",
+          "title": "Код",
+          "type": "строка",
+          "width": 180,
+          "visible": true,
+          "editable": true,
+          "filter": true,
+          "sort": "asc",
+          "header_align": "left",
+          "text_align": "left"
+        },
+        {
+          "field": "amount",
+          "title": "Сумма",
+          "type": "число",
+          "width": 120,
+          "visible": true,
+          "editable": true,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "right",
+          "text_align": "right"
+        },
+        {
+          "field": "comment",
+          "title": "Комментарий",
+          "type": "строка",
+          "width": 300,
+          "visible": true,
+          "editable": true,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "left",
+          "text_align": "left"
+        },
+        {
+          "field": "_id",
+          "title": "_id",
+          "type": "строка",
+          "width": 180,
+          "visible": false,
+          "editable": false,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "left",
+          "text_align": "left"
+        },
+        {
+          "field": "create_at_ui",
+          "title": "create_at_ui",
+          "type": "дата",
+          "width": 170,
+          "visible": false,
+          "editable": false,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "left",
+          "text_align": "left",
+          "type_format": "%d-%m-%Y",
+          "calendar_views": [
+            "year",
+            "month",
+            "day"
+          ]
+        },
+        {
+          "field": "update_at_ui",
+          "title": "update_at_ui",
+          "type": "дата",
+          "width": 170,
+          "visible": false,
+          "editable": false,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "left",
+          "text_align": "left",
+          "type_format": "%d-%m-%Y",
+          "calendar_views": [
+            "year",
+            "month",
+            "day"
+          ]
+        },
+        {
+          "field": "modified_by_ui",
+          "title": "modified_by_ui",
+          "type": "строка",
+          "width": 180,
+          "visible": false,
+          "editable": false,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "left",
+          "text_align": "left"
+        }
+      ],
+      "filters": [
+        {
+          "field": "code",
+          "type": "text",
+          "title": "Код",
+          "exact": true
+        }
+      ],
+      "row_formatting": []
+    },
+    "docs_demo_formulas:docs_demo_formulas": {
+      "load_mode": "filtered",
+      "page_size": 50,
+      "updated_at": "2026-12-12T14:56:06.885140",
+      "collection": "docs_demo_formulas",
+      "columns": [
+        {
+          "field": "_id",
+          "title": "_id",
+          "type": "строка",
+          "width": 180,
+          "visible": false,
+          "editable": false,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "left",
+          "text_align": "left"
+        },
+        {
+          "field": "update_at_ui",
+          "title": "update_at_ui",
+          "type": "дата",
+          "width": 170,
+          "visible": false,
+          "editable": true,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "left",
+          "text_align": "left",
+          "type_format": "%d-%m-%Y",
+          "calendar_views": [
+            "year",
+            "month",
+            "day"
+          ]
+        },
+        {
+          "field": "modified_by_ui",
+          "title": "modified_by_ui",
+          "type": "строка",
+          "width": 180,
+          "visible": false,
+          "editable": true,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "left",
+          "text_align": "left"
+        },
+        {
+          "field": "code",
+          "title": "Код",
+          "type": "строка",
+          "width": 180,
+          "visible": true,
+          "editable": true,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "left",
+          "text_align": "left"
+        },
+        {
+          "field": "a",
+          "title": "Сумма A",
+          "type": "число",
+          "width": 120,
+          "visible": true,
+          "editable": true,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "left",
+          "text_align": "right"
+        },
+        {
+          "field": "b",
+          "title": "Сумма B",
+          "type": "число",
+          "width": 120,
+          "visible": true,
+          "editable": true,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "left",
+          "text_align": "right"
+        },
+        {
+          "field": "total",
+          "title": "Итог",
+          "type": "число",
+          "width": 120,
+          "visible": true,
+          "editable": true,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "left",
+          "text_align": "right"
+        },
+        {
+          "field": "create_at_ui",
+          "title": "create_at_ui",
+          "type": "дата",
+          "width": 170,
+          "visible": true,
+          "editable": true,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "left",
+          "text_align": "left",
+          "type_format": "%d-%m-%Y",
+          "calendar_views": [
+            "year",
+            "month",
+            "day"
+          ]
+        }
+      ],
+      "filters": [],
+      "row_formatting": [],
+      "javascript": {
+        "columns": {
+          "total": "Number(source.a ?? 0) + Number(source.b ?? 0)"
+        },
+        "cells": {
+          "F-003": {
+            "total": "Number(source.a ?? 0) + Number(source.b ?? 0) + 5"
+          }
+        },
+        "key_field": "code",
+        "revision": "a9c26fb6fd3f8054f34f8003df495c2e5fc9817e9b13fdc3d89fde097fa4c76f"
+      }
+    },
+    "report:docs_demo_report:docs_demo_report": {
+      "page_size": 50,
+      "updated_at": "2026-12-12T13:16:53.073097",
+      "collection": "docs_demo_report",
+      "columns": [
+        {
+          "field": "_id",
+          "title": "_id",
+          "type": "строка",
+          "width": 180,
+          "visible": false,
+          "editable": false,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "left",
+          "text_align": "left"
+        },
+        {
+          "field": "report_user_id",
+          "title": "report_user_id",
+          "type": "строка",
+          "width": 180,
+          "visible": false,
+          "editable": true,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "left",
+          "text_align": "left"
+        },
+        {
+          "field": "report_run_id",
+          "title": "report_run_id",
+          "type": "строка",
+          "width": 180,
+          "visible": false,
+          "editable": true,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "left",
+          "text_align": "left"
+        },
+        {
+          "field": "_formula_overrides",
+          "title": "_formula_overrides",
+          "type": "JSON / Данные",
+          "width": 180,
+          "visible": false,
+          "editable": true,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "left",
+          "text_align": "left"
+        },
+        {
+          "field": "name",
+          "title": "Строка",
+          "type": "строка",
+          "width": 180,
+          "visible": true,
+          "editable": true,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "left",
+          "text_align": "left"
+        },
+        {
+          "field": "date",
+          "title": "Дата",
+          "type": "дата",
+          "width": 170,
+          "visible": true,
+          "editable": true,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "left",
+          "text_align": "left",
+          "type_format": "%d-%m-%Y",
+          "calendar_views": [
+            "year",
+            "month",
+            "day"
+          ]
+        },
+        {
+          "field": "summa",
+          "title": "Сумма",
+          "type": "число",
+          "width": 120,
+          "visible": true,
+          "editable": true,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "left",
+          "text_align": "right"
+        },
+        {
+          "field": "kommentariy",
+          "title": "Комментарий",
+          "type": "строка",
+          "width": 180,
+          "visible": true,
+          "editable": true,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "left",
+          "text_align": "left"
+        },
+        {
+          "field": "detail_filters",
+          "title": "Параметры перехода",
+          "type": "JSON / Данные",
+          "width": 180,
+          "visible": true,
+          "editable": true,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "left",
+          "text_align": "left"
+        },
+        {
+          "field": "show_filters",
+          "title": "Показать фильтры",
+          "type": "bt_json",
+          "width": 70,
+          "visible": true,
+          "editable": false,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "center",
+          "text_align": "center",
+          "action": {
+            "kind": "json",
+            "source_field": "detail_filters"
+          }
+        },
+        {
+          "field": "open_request",
+          "title": "Открыть заявку",
+          "type": "bt_tables",
+          "width": 70,
+          "visible": true,
+          "editable": false,
+          "filter": false,
+          "sort": "нет",
+          "header_align": "center",
+          "text_align": "center",
+          "action": {
+            "kind": "table",
+            "target_page": "docs_demo_requests",
+            "source_field": "detail_filters"
+          }
+        }
+      ],
+      "filters": [
+        {
+          "field": "date",
+          "type": "period",
+          "title": "Дата расчёта",
+          "type_format": "%d-%m-%Y",
+          "calendar_views": [
+            "year",
+            "month",
+            "day"
+          ],
+          "current_date": false
+        }
+      ],
+      "row_formatting": [],
+      "javascript": {
+        "columns": {
+          "detail_filters": "switch (source.name) {\n  case \"Строка 1\":\n    return '{\"code\":\"DOC-001\"}';\n  case \"Строка 2\":\n    return '{\"code\":\"DOC-002\"}';\n  case \"Строка 3\":\n    return '{\"code\":\"DOC-003\"}';\n  default:\n    return value;\n}"
+        },
+        "cells": {},
+        "key_field": "name",
+        "revision": "5f9d2d56ca00110f398623cd65143e400a97ac1630cd4b247c278185180d4cf4"
+      }
+    }
+  },
+  "tables": {
+    "docs_demo_requests": {
+      "report": false,
+      "columns": {
+        "code": "text",
+        "amount": "numeric",
+        "comment": "text"
+      },
+      "rows": [
+        {
+          "_id": "6b1ce8cb73a454a7b21aa36a",
+          "code": "DOC-001",
+          "amount": 125,
+          "comment": null,
+          "create_at_ui": "2026-12-12T09:25:15.995331",
+          "update_at_ui": "2026-12-15T12:15:08.234549",
+          "modified_by_ui": "admin"
+        },
+        {
+          "_id": "6b1ce8cb73a454a7b21aa36b",
+          "code": "DOC-002",
+          "amount": 200,
+          "comment": null,
+          "create_at_ui": "2026-12-12T09:25:15.995331",
+          "update_at_ui": "2026-12-14T14:10:24.754303",
+          "modified_by_ui": "admin"
+        },
+        {
+          "_id": "6b1d4fcc9f43f0c0d79b1fc4",
+          "code": "DOC-003",
+          "amount": 50,
+          "comment": null,
+          "create_at_ui": "2026-12-12T16:44:44.385994",
+          "update_at_ui": "2026-12-12T16:44:44.385994",
+          "modified_by_ui": "admin"
+        }
+      ]
+    },
+    "docs_demo_requests_grid": {
+      "report": false,
+      "columns": {
+        "code": "text",
+        "amount": "numeric",
+        "comment": "text"
+      },
+      "rows": [
+        {
+          "_id": "6b1d14ec2f21d8899267fc91",
+          "code": "DOC-001",
+          "amount": 100,
+          "comment": null,
+          "create_at_ui": "2026-12-12T12:33:32.447503",
+          "update_at_ui": "2026-12-14T13:59:27.999429",
+          "modified_by_ui": "admin"
+        },
+        {
+          "_id": "6b1d15372f21d8899267fc96",
+          "code": "DOC-002",
+          "amount": 200,
+          "comment": null,
+          "create_at_ui": "2026-12-12T12:34:47.549116",
+          "update_at_ui": "2026-12-12T12:35:46.865499",
+          "modified_by_ui": "admin"
+        },
+        {
+          "_id": "6b1fca869f43f0c0d79b1fca",
+          "code": "DOC-003",
+          "amount": 50,
+          "comment": null,
+          "create_at_ui": "2026-12-14T13:52:54.019422",
+          "update_at_ui": "2026-12-14T13:54:14.484155",
+          "modified_by_ui": "admin"
+        }
+      ]
+    },
+    "docs_demo_formulas": {
+      "report": false,
+      "columns": {
+        "code": "text",
+        "a": "numeric",
+        "b": "numeric",
+        "total": "numeric"
+      },
+      "rows": [
+        {
+          "a": 100,
+          "b": 25,
+          "_id": "6b1d35b82f21d8899267fc9c",
+          "code": "F-001",
+          "total": null,
+          "create_at_ui": "2026-12-12T14:53:28.341977",
+          "update_at_ui": "2026-12-12T14:57:13.173229",
+          "modified_by_ui": "admin"
+        },
+        {
+          "a": 200,
+          "b": 0,
+          "_id": "6b1d36832f21d8899267fca0",
+          "code": "F-002",
+          "total": null,
+          "create_at_ui": "2026-12-12T14:56:51.107696",
+          "update_at_ui": "2026-12-12T14:57:16.49229",
+          "modified_by_ui": "admin"
+        },
+        {
+          "a": 40,
+          "b": 10,
+          "_id": "6b1d36a72f21d8899267fca9",
+          "code": "F-003",
+          "total": null,
+          "create_at_ui": "2026-12-12T14:57:27.376764",
+          "update_at_ui": "2026-12-12T14:57:50.476966",
+          "modified_by_ui": "admin"
+        }
+      ]
+    },
+    "docs_demo_report": {
+      "report": true,
+      "columns": {
+        "name": "text",
+        "date": "timestamp without time zone",
+        "summa": "numeric",
+        "kommentariy": "text",
+        "detail_filters": "jsonb"
+      },
+      "rows": [
+        {
+          "_id": "6b1d494b9f43f0c0d79b1fbe",
+          "date": "2026-12-12T00:00:00",
+          "name": "Строка 1",
+          "summa": 4840,
+          "kommentariy": null,
+          "report_run_id": "6b1d494b9f43f0c0d79b1fbd",
+          "detail_filters": "{\"code\":\"DOC-001\"}",
+          "report_user_id": "admin",
+          "_formula_overrides": null
+        },
+        {
+          "_id": "6b1d494b9f43f0c0d79b1fbf",
+          "date": "2026-12-12T00:00:00",
+          "name": "Строка 2",
+          "summa": 2860,
+          "kommentariy": null,
+          "report_run_id": "6b1d494b9f43f0c0d79b1fbd",
+          "detail_filters": "{\"code\":\"DOC-002\"}",
+          "report_user_id": "admin",
+          "_formula_overrides": null
+        },
+        {
+          "_id": "6b1d494b9f43f0c0d79b1fc0",
+          "date": "2026-12-12T00:00:00",
+          "name": "Строка 3",
+          "summa": 7334,
+          "kommentariy": null,
+          "report_run_id": "6b1d494b9f43f0c0d79b1fbd",
+          "detail_filters": "{\"code\":\"DOC-003\"}",
+          "report_user_id": "admin",
+          "_formula_overrides": null
+        },
+        {
+          "_id": "6b26767a5298f31f89aa1678",
+          "date": "2026-12-19T00:00:00",
+          "name": "Строка 1",
+          "summa": 8065,
+          "kommentariy": null,
+          "report_run_id": "6b26767a5298f31f89aa1677",
+          "detail_filters": "{\"code\":\"DOC-001\"}",
+          "report_user_id": "admin",
+          "_formula_overrides": null
+        },
+        {
+          "_id": "6b26767a5298f31f89aa1679",
+          "date": "2026-12-19T00:00:00",
+          "name": "Строка 2",
+          "summa": 6966,
+          "kommentariy": null,
+          "report_run_id": "6b26767a5298f31f89aa1677",
+          "detail_filters": "{\"code\":\"DOC-002\"}",
+          "report_user_id": "admin",
+          "_formula_overrides": null
+        },
+        {
+          "_id": "6b26767a5298f31f89aa167a",
+          "date": "2026-12-19T00:00:00",
+          "name": "Строка 3",
+          "summa": 7701,
+          "kommentariy": null,
+          "report_run_id": "6b26767a5298f31f89aa1677",
+          "detail_filters": "{\"code\":\"DOC-003\"}",
+          "report_user_id": "admin",
+          "_formula_overrides": null
+        }
+      ]
+    }
+  },
+  "chart_settings": {
+    "6b1d4d889f43f0c0d79b1fc1": {
+      "table": "work_docs_demo_requests",
+      "groups": [
+        {
+          "field": "code",
+          "grain": null,
+          "reference": null
+        }
+      ],
+      "months": 0,
+      "period": null,
+      "filters": [],
+      "metrics": [
+        {
+          "field": "amount",
+          "operation": "sum"
+        }
+      ],
+      "preview": {
+        "chart": "grouped",
+        "power": true,
+        "labels": true,
+        "metric": 0,
+        "secondary": 0,
+        "total_labels": true
+      },
+      "match_any": false
+    }
+  },
+  "report_snapshots": {
+    "6b1d40282f21d8899267fcb2": [
+      {
+        "saved": true,
+        "page_id": "6b1d40282f21d8899267fcb2",
+        "user_id": "admin",
+        "document": {
+          "name": "Снимок отчета",
+          "saved": true,
+          "filters": {
+            "date": "2026-12-12"
+          },
+          "page_id": "6b1d40282f21d8899267fcb2",
+          "user_id": "admin",
+          "saved_at": {
+            "$date": "2026-12-12T13:24:34.694Z"
+          },
+          "created_at": {
+            "$date": "2026-12-12T13:16:59.793Z"
+          },
+          "report_run_id": "6b1d494b9f43f0c0d79b1fbd"
+        },
+        "created_at": "2026-12-12T13:16:59.793653+00:00",
+        "report_run_id": "6b1d494b9f43f0c0d79b1fbd"
+      },
+      {
+        "saved": true,
+        "page_id": "6b1d40282f21d8899267fcb2",
+        "user_id": "admin",
+        "document": {
+          "name": "Наименование снимка отчёта",
+          "saved": true,
+          "filters": {
+            "date": "2026-12-19"
+          },
+          "page_id": "6b1d40282f21d8899267fcb2",
+          "user_id": "admin",
+          "saved_at": {
+            "$date": "2026-12-19T12:25:21.319Z"
+          },
+          "created_at": {
+            "$date": "2026-12-19T12:20:10.065Z"
+          },
+          "report_run_id": "6b26767a5298f31f89aa1677"
+        },
+        "created_at": "2026-12-19T12:20:10.065958+00:00",
+        "report_run_id": "6b26767a5298f31f89aa1677"
+      }
+    ]
+  }
+}

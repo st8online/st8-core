@@ -1,0 +1,10 @@
+bokeh==3.10.1
+fastapi==0.142.2
+pandas==3.0.5
+panel==1.10.0
+panel-material-ui==0.16.6
+param==2.4.1
+pymongo==4.17.0
+psycopg[binary,pool]==3.3.8
+redis==5.2.1
+uvicorn==0.54.0
