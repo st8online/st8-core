@@ -99,7 +99,7 @@ docker compose ps
 
 Compose создаёт каталоги данных рядом с `docker-compose.yml`.
 
-| Сервис | Каталог |
+| Сервис | Каталог_ |
 | --- | --- |
 | PostgreSQL | `data/postgres/` |
 | Redis | `data/redis/` |
