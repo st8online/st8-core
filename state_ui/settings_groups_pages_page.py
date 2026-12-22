@@ -7,6 +7,7 @@
 import pandas as pd
 import panel as pn
 import panel_material_ui as pmui
+from settings_theme_page import TABLE_STYLESHEET
 
 from app_common import (
     COMPACT_TABULATOR_STYLESHEET,
@@ -181,7 +182,7 @@ def create_page(context=None):
                 {"field": "can_delete", "width": 95, "hozAlign": "center"},
             ],
         },
-        stylesheets=[COMPACT_TABULATOR_STYLESHEET],
+        stylesheets=[COMPACT_TABULATOR_STYLESHEET, TABLE_STYLESHEET],
         sizing_mode="stretch_width",
     )
 

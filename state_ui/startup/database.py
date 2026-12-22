@@ -27,11 +27,12 @@ from password_utils import hash_password
 from report_postgres import create_report_snapshots_schema
 from settings.config import OPTIONAL_MODULES
 from settings_versions import ensure_versions_schema
+from settings_theme_page import ensure_theme_schema
 
 from .tutorial import seed_tutorial, seed_tutorial_rows
 
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 CORE_COLUMNS = {
     "ui_users": "id name username email password_hash active last_login_at created_at updated_at",
     "ui_groups": "id name code type is_admin created_at updated_at",
@@ -123,7 +124,7 @@ def _read_installation(conn, *, lock=False):
         or (completed_at is not None and not isinstance(completed_at, datetime))
     ):
         raise StartupError("Повреждена запись в ui_installation.")
-    if version not in (1, SCHEMA_VERSION):
+    if version not in (1, 2, SCHEMA_VERSION):
         raise StartupError(f"Неподдерживаемая версия схемы PostgreSQL: {version}.")
     return installation_id, version, completed_at
 
@@ -204,12 +205,15 @@ def prepare_installation():
                         raise StartupError(f"В схеме PostgreSQL отсутствует таблица {table}.")
                 if version == 1:
                     seed_tutorial_rows(conn)
+                if version < SCHEMA_VERSION:
+                    ensure_theme_schema(conn)
                     conn.execute("UPDATE ui_installation SET schema_version=%s WHERE id=1", (SCHEMA_VERSION,))
             else:
                 installation = _adopt_or_create_installation(conn)
                 prepare_table_settings_schema(conn)
                 create_report_snapshots_schema(conn)
                 ensure_versions_schema(conn)
+                ensure_theme_schema(conn)
                 if installation[1] is None:
                     seed_tutorial(conn)
             if installation[1] is None:

@@ -30,6 +30,7 @@ from app_db import (
 from filter_url import clear_filter_url
 from menu_constructor import create_menu_constructor
 from settings.config import TITLE_APP
+from settings_theme_page import ThemeSession
 
 
 # Динамические страницы не могут надёжно добавить JS-ресурсы в уже открытый
@@ -46,6 +47,7 @@ SETTINGS_PAGE_FILES = {
     "__settings_api__": "settings_api_page.py",
     "__settings_log__": "settings_log_page.py",
     "__settings_versions__": "settings_versions_page.py",
+    "__settings_theme__": "settings_theme_page.py",
 }
 
 
@@ -55,6 +57,7 @@ def create_app(user_id):
     if not user_id:
         raise ValueError("Для запуска приложения требуется user_id.")
 
+    theme = ThemeSession()
     current_page = pn.widgets.TextInput(value="", visible=False)
     refresh_token = pn.widgets.IntInput(value=0, visible=False)
     browser_title_widget = pn.widgets.TextInput(value=TITLE_APP, visible=False)
@@ -68,14 +71,14 @@ def create_app(user_id):
             .page-title {
                 display: block;
                 margin: 0 24px;
-                color: #fff;
+                color: inherit;
                 font-size: 1.5rem;
                 font-weight: 700;
                 line-height: 1;
                 overflow: hidden;
                 text-overflow: ellipsis;
                 white-space: nowrap;
-                border-left: 1px solid rgba(255, 255, 255, 0.5);
+                border-left: 1px solid color-mix(in srgb, currentColor 50%, transparent);
                 padding-left: 24px;
             }
         """],
@@ -220,6 +223,7 @@ def create_app(user_id):
             navigation_view = pn.Column(user_tree, sizing_mode="stretch_width")
             navigation_tree_ref["tree"] = user_tree
 
+        theme.bind_menu(navigation_tree_ref["tree"])
         sidebar_top = pn.Column(
             navigation_view,
             scroll=True,
@@ -313,6 +317,15 @@ def create_app(user_id):
                         "selectable": False,
                         "items": [
                             {
+                                "id": "settings-theme",
+                                "label": "Цвета приложения",
+                                "icon": "palette",
+                                "type": "page",
+                                "page_key": "__settings_theme__",
+                                "page_name": "__settings_theme__",
+                                "selectable": True,
+                            },
+                            {
                                 "id": "settings-versions",
                                 "label": "Версионирование",
                                 "icon": "restore",
@@ -337,6 +350,7 @@ def create_app(user_id):
         ],
         sizing_mode="stretch_width",
     )
+    theme.bind_menu(settings_tree)
     settings_tree.param.watch(open_settings, "value")
     current_page.param.watch(lambda event: sync_navigation_selection(), "value")
 
@@ -413,6 +427,7 @@ def create_app(user_id):
                     "groups": access["groups"],
                     "is_admin": access["is_admin"],
                     "on_access_change": refresh_all,
+                    "theme": theme,
                     "register_page_cleanup": page_cleanup_callbacks.append,
                 },
             )
@@ -431,6 +446,7 @@ def create_app(user_id):
             "groups": access["groups"],
             "is_admin": access["is_admin"],
             "page": page,
+            "theme": theme,
             "register_page_cleanup": page_cleanup_callbacks.append,
             # Внешняя страница обязана проверять эти действия в обработчиках
             # изменения данных. Возможные значения: create, update, delete.
@@ -484,7 +500,7 @@ def create_app(user_id):
         min_width=0,
         sizing_mode="stretch_width",
     )
-    return pmui.Page(
+    app_page = pmui.Page(
         title=TITLE_APP,
         favicon=FAVICON_PATH,
         logo=LOGO_PATH,
@@ -514,7 +530,6 @@ def create_app(user_id):
         },
         sx={
             "& > .header": {
-                "backgroundColor": "#8c8c8c",
                 "height": HEADER_HEIGHT,
                 "& > .MuiToolbar-root": {
                     "flex": "1 1 0",
@@ -525,5 +540,7 @@ def create_app(user_id):
             },
         },
     )
+    theme.start(app_page, header=(page_title, user_button))
+    return app_page
 
 

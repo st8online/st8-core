@@ -30,6 +30,7 @@ from bson.decimal128 import Decimal128
 from panel.custom import JSComponent
 
 from settings.config import OPTIONAL_MODULES
+from settings_theme_page import FILTER_INPUT_STYLESHEET, TABLE_STYLESHEET, bind_table
 from optional_modules import load_module_file, load_optional_module, optional_module_file, resolve_module_path
 
 
@@ -288,7 +289,12 @@ def load_python_page(python_file, context=None, *, allow_empty=False):
     for factory_name in ("create_page", "main", "view"):
         factory = getattr(module, factory_name, None)
         if callable(factory):
-            return pn.panel(_call_page_factory(factory, context or {}))
+            view = pn.panel(_call_page_factory(factory, context or {}))
+            # Подключаем также таблицы, которые страницы создают в обход create_table.
+            if (context or {}).get("theme") is not None:
+                for table in view.select(pn.widgets.Tabulator):
+                    bind_table(table)
+            return view
 
     for object_name in ("page", "app"):
         page_object = getattr(module, object_name, None)
@@ -381,7 +387,7 @@ class TomSelectWidget(JSComponent):
             --ts-muted-color: #6b7280;
             --ts-line-color: #bdbdbd;
             --ts-line-hover: #7a7a7a;
-            --ts-line-focus: #1976d2;
+            --ts-line-focus: var(--design-primary-color, #1976d2);
             --ts-bg-filled: rgba(0,0,0,0.04);
         }
         .tom-select-root {
@@ -571,6 +577,11 @@ class TomSelectWidget(JSComponent):
                 body > .ts-dropdown .optgroup .option {
                     padding-left: 24px;
                 }
+                body > .ts-dropdown .option.active,
+                body > .ts-dropdown .option.selected {
+                    background: var(--ts-line-focus, #1976d2);
+                    color: var(--ts-option-text, #fff);
+                }
             `;
             head.appendChild(style);
         }
@@ -717,6 +728,15 @@ class TomSelectWidget(JSComponent):
                         return `<div class="optgroup-header">${escape(data.label)}</div>`;
                     }
                 }
+            });
+
+            // Список вынесен в body, поэтому переносим цвета поля при открытии.
+            control.on("dropdown_open", () => {
+                const styles = getComputedStyle(root);
+                control.dropdown.style.setProperty("--ts-line-focus",
+                    styles.getPropertyValue("--ts-line-focus"));
+                control.dropdown.style.setProperty("--ts-option-text",
+                    styles.getPropertyValue("--design-primary-text-color"));
             });
 
             if (model.popup_on_top) {
@@ -2612,6 +2632,7 @@ def create_amount_definition(field, key, title=None):
             "amount": pn.widgets.TextInput(
                 label=title,
                 placeholder="Например, 1250,50",
+                stylesheets=[FILTER_INPUT_STYLESHEET],
                 sizing_mode="stretch_width",
             )
         },
@@ -2631,6 +2652,7 @@ def create_text_definition(field, key, title=None, exact=False):
             "text": pn.widgets.TextInput(
                 label=title,
                 placeholder="Введите текст",
+                stylesheets=[FILTER_INPUT_STYLESHEET],
                 sizing_mode="stretch_width",
             )
         },
@@ -3919,6 +3941,7 @@ def create_table(
         configuration=table_configuration["configuration"],
         stylesheets=[
             COMPACT_TABULATOR_STYLESHEET,
+            TABLE_STYLESHEET,
             ":host .tabulator {font-size: 13px; border: 0;}",
             ":host .tabulator-header {font-weight: 600;}",
             """
@@ -4226,7 +4249,7 @@ def spec_description(spec):
 
 def create_settings_row(spec, index, remove_callback):
     """Создаёт строку описания фильтра с кнопкой удаления."""
-    remove = pn.widgets.Button(label="Удалить", color="light", width=90)
+    remove = pmui.Button(label="Удалить", color="error", variant="text", width=90)
 
     def handle_remove(event=None):
         """Передаёт индекс удаляемого фильтра внешнему обработчику."""
@@ -4582,8 +4605,12 @@ class RussianDatePicker(pn.reactive.ReactiveHTML):
     }
 
     .ru-date-field:focus-within {
-      border-color: #2563eb;
-      box-shadow: 0 0 0 2px rgba(37, 99, 235, .12);
+      border-color: var(--design-primary-color, #2563eb);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--design-primary-color, #2563eb) 12%, transparent);
+    }
+
+    .ru-date-picker:focus-within .ru-date-label {
+      color: var(--design-primary-color, #2563eb);
     }
 
     .ru-date-field.is-disabled {
@@ -4792,7 +4819,7 @@ class RussianDatePicker(pn.reactive.ReactiveHTML):
     }
 
     .ru-date-cell:hover {
-      background: #eef2ff;
+      background: var(--app-secondary-hover, #eef2ff);
     }
 
     .ru-date-cell.day {
@@ -4814,17 +4841,19 @@ class RussianDatePicker(pn.reactive.ReactiveHTML):
     }
 
     .ru-date-cell.today {
-      box-shadow: inset 0 0 0 1px #2563eb;
+      box-shadow: inset 0 0 0 1px var(--design-primary-color, #2563eb);
     }
 
     .ru-date-cell.selected {
-      background: #2563eb;
-      color: #ffffff;
+      background: var(--design-primary-color, #2563eb);
+      color: var(--design-primary-text-color, #fff);
       font-weight: 700;
     }
 
     .ru-date-cell.selected:hover {
-      background: #1d4ed8;
+      background: var(--app-secondary-hover, #eef2ff);
+      color: #1f2937;
+      box-shadow: inset 0 0 0 1px var(--design-primary-color, #2563eb);
     }
 
     .ru-date-cell:disabled,

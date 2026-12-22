@@ -15,6 +15,7 @@ from bokeh.events import ConnectionLost
 from psycopg import Error as PostgresError
 from redis.exceptions import RedisError
 
+from settings_theme_page import ThemeSession
 from app_common import (
     apply_table_reconciliation,
     bind_column_key_autofill,
@@ -254,6 +255,7 @@ def normalize_editable_frame(frame, settings):
 def create_app(context=None):
     """Создаёт страницу редактирования таблицы из параметров пункта меню."""
     context = context or {}
+    theme = context.get("theme") or ThemeSession()
     is_admin = bool(context.get("is_admin", False))
     configured_actions = context.get("edit_actions")
     edit_actions = set(
@@ -572,6 +574,7 @@ def create_app(context=None):
     )
     reset_button = pmui.Button(
         label="Сбросить",
+        color="secondary",
         sizing_mode="stretch_width",
         margin=0,
     )
@@ -1574,7 +1577,6 @@ def create_app(context=None):
         sizing_mode="stretch_width",
         height=40,
         sx={
-            "backgroundColor": "rgba(0, 0, 0, 0.14)",
             "borderRadius": 1,
         },
     )
@@ -1596,7 +1598,8 @@ def create_app(context=None):
         margin=(8, 12),
         styles={"flex": "1 1 0", "min-height": "0", "overflow": "hidden"},
     )
-    return pmui.Column(
+    theme.bind_toolbar(table_toolbar)
+    view = pmui.Column(
         table_panel,
         table_settings_dialog,
         calculations["bridge"],
@@ -1606,6 +1609,9 @@ def create_app(context=None):
         sizing_mode="stretch_both",
         styles={"height": "100%", "min-height": "0"},
     )
+    if not context.get("theme"):
+        theme.start(view)
+    return view
 
 
 def create_page(context=None):

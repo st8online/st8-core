@@ -69,5 +69,5 @@ POSTGRES_PORT_LIN = os.environ.get("POSTGRES_PORT_LIN") or "5432"
 
 POSTGRES_USER =     os.environ.get("POSTGRES_USER") or "molniya"
 POSTGRES_PASSWORD = os.environ.get("POSTGRES_PASSWORD") or "molniya_password"
-# POSTGRES_DB =       os.environ.get("POSTGRES_DB") or "molniya_db_migration"
-POSTGRES_DB =       os.environ.get("POSTGRES_DB") or "molniya_db_startup_test"
+POSTGRES_DB =       os.environ.get("POSTGRES_DB") or "molniya_db_migration"
+# POSTGRES_DB =       os.environ.get("POSTGRES_DB") or "molniya_db_startup_test"

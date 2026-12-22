@@ -7,7 +7,6 @@
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from datetime import datetime, timezone
-from html import escape
 import asyncio
 import json
 import logging
@@ -21,6 +20,7 @@ from bson import json_util
 from psycopg import Error as PostgresError
 from psycopg_pool import PoolClosed, PoolTimeout
 
+from settings_theme_page import ThemeSession
 from app_common import (
     JSON_COLUMN_TYPE,
     TomSelectWidget,
@@ -122,6 +122,7 @@ def _postgres_report_date(value):
 
 def create_page(context=None):
     context = context or {}
+    theme = context.get("theme") or ThemeSession()
     page = context.get("page") or {}
     document = pn.state.curdoc
     user_id = str(context.get("user_id") or "").strip()
@@ -315,7 +316,7 @@ def create_page(context=None):
     }
     settings["button"].visible = is_admin
     apply_button = pmui.Button(label="Применить", color="primary", sizing_mode="stretch_width")
-    reset_button = pmui.Button(label="Сбросить", sizing_mode="stretch_width")
+    reset_button = pmui.Button(label="Сбросить", color="secondary", sizing_mode="stretch_width")
     prefilters_enabled = False
     prefilters_button = pmui.IconButton(
         icon="search",
@@ -1237,13 +1238,9 @@ def create_page(context=None):
                 ":host {height:65vh!important;}",
                 ":host .tabulator {height:100%!important;}",
             ]
-            href = escape(target_page_url(target_name, current_filters), quote=True)
-            tab_button = pn.pane.HTML(
-                f'<a href="{href}" target="_blank" rel="noopener noreferrer" '
-                'style="display:inline-block;padding:8px 16px;border-radius:4px;'
-                'background:#1976d2;color:white;text-decoration:none" '
-                'role="button">Вкладка</a>',
-                width=120, height=42,
+            tab_button = pmui.Button(
+                label="Вкладка", href=target_page_url(target_name, current_filters),
+                target="_blank", width=120, height=42,
             )
             action_table_content.objects = [
                 pn.Row(pn.pane.Markdown("Загрузка данных…"), pn.Spacer(), tab_button),
@@ -1410,7 +1407,6 @@ def create_page(context=None):
         sizing_mode="stretch_width",
         height=58,
         sx={
-            "backgroundColor": "rgba(0, 0, 0, 0.14)",
             "borderRadius": 1,
             "display": "flex",
             "alignItems": "center",
@@ -1430,7 +1426,8 @@ def create_page(context=None):
         margin=(8, 12),
         styles={"flex": "1 1 0", "min-height": "0", "overflow": "hidden"},
     )
-    return pmui.Column(
+    theme.bind_toolbar(table_toolbar)
+    view = pmui.Column(
         table_panel,
         settings["dialog"],
         calculations["bridge"],
@@ -1442,6 +1439,9 @@ def create_page(context=None):
         sizing_mode="stretch_both",
         styles={"height": "100%", "min-height": "0"},
     )
+    if not context.get("theme"):
+        theme.start(view)
+    return view
 
 
 def create_app(context=None):
