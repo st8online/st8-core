@@ -41,8 +41,8 @@ TITLE_APP = ""
 
 # Для закрытой поставки укажите файлы .pyd или .so из modules/<модуль>/.
 OPTIONAL_MODULES = {
-        "api": "modules/api/api_server.so",
-        "charts": "modules/charts/charts_page.so",
+        "api": "modules_raw/api/api_server.py",
+        "charts": "modules_raw/charts/charts_page.py",
     }
 
 # plat = platform.system()

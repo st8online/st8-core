@@ -60,7 +60,7 @@ test -e .env || cp .env.example .env
 `admin` задаются отдельно.
 
 Для локального запуска укажите `PANEL_WEBSOCKET_ORIGIN=127.0.0.1:5009`.
-Оставьте адреса сервисов `POSTGRES_IP_LIN=postgres`, `REDIS_IP_LIN=redis`
+Оставьте адреса сервисов `POSTGRES_IP_LIN=postgres`, `REDIS_IP_LIN=redis`.
 
 ## Запуск контейнеров
 
@@ -78,7 +78,7 @@ docker compose up -d --build
 docker compose ps
 ```
 
-Контейнер приложения запускается после проверок готовности PostgreSQL, Redis. 
+Контейнер приложения запускается после проверок готовности PostgreSQL, Redis.
 Интерфейс доступен на [127.0.0.1:5009](http://127.0.0.1:5009/),
 порт API на хосте — `127.0.0.1:5010`.
 
@@ -99,7 +99,7 @@ docker compose ps
 
 Compose создаёт каталоги данных рядом с `docker-compose.yml`.
 
-| Сервис | Каталог_ |
+| Сервис | Каталог |
 | --- | --- |
 | PostgreSQL | `data/postgres/` |
 | Redis | `data/redis/` |
@@ -110,3 +110,8 @@ Compose создаёт каталоги данных рядом с `docker-compo
 
 Для просмотра логов приложения используйте `docker compose logs --tail 100 state_ui`.
 Для остановки всех сервисов выполните `docker compose down`.
+
+## Палитры оформления
+
+В приложении реализованы палитры оформления приложения.
+![Палитры оформления СТЭЙТ](./assets/IMG_20261223_135207.jpg)
